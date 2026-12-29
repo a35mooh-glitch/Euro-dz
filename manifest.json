@@ -1,0 +1,41 @@
+{
+  "name": "محوّل اليورو إلى الدينار الجزائري",
+  "short_name": "يورو ← دينار",
+  "description": "تحويل اليورو إلى الدينار الجزائري بسعر السوق السوداء (السكوار)، يعمل بدون إنترنت بعد أول تحميل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f2f5",
+  "theme_color": "#1565c0",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

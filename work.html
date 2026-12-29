@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>تحويل اليورو إلى الدينار الجزائري - سعر السكوار اليوم</title>
+    <meta name="description" content="حوّل اليورو إلى الدينار الجزائري بسعر السوق السوداء (السكوار)، مع سجل تغيّرات يومي وعمل كامل بدون إنترنت.">
+    <meta name="theme-color" content="#1565c0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="يورو ← دينار">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            padding: 20px;
+            padding-top: 35px;
+            border-radius: 0 0 25px 25px;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-date {
+            font-size: 12px;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(30,136,229,0.4);
+        }
+        
+        .tab-btn:not(.active) {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 15px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Currency Box */
+        .currency-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 2px solid #90caf9;
+        }
+        
+        .currency-box.to {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-color: #a5d6a7;
+        }
+        
+        .currency-box label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .currency-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .currency-select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #90caf9;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .currency-box.to .currency-select {
+            border-color: #a5d6a7;
+        }
+        
+        .currency-input {
+            width: 120px;
+            padding: 12px;
+            border: 2px solid #90caf9;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            background: white;
+        }
+        
+        .currency-box.to .currency-input {
+            border-color: #a5d6a7;
+        }
+        
+        .result-display {
+            width: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            background: #4caf50;
+            color: white;
+        }
+        
+        /* Swap Button */
+        .swap-container {
+            display: flex;
+            justify-content: center;
+            margin: -10px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .swap-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            border: 4px solid white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .swap-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .result-card.show {
+            display: block;
+        }
+        
+        .result-card .result-main {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .result-card .result-rate {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        /* Quick Amounts */
+        .quick-amounts {
+            margin-top: 20px;
+        }
+        
+        .quick-amounts p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .quick-btn {
+            padding: 12px 5px;
+            border: none;
+            border-radius: 10px;
+            background: #e3f2fd;
+            color: #1565c0;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quick-btn:active {
+            background: #1e88e5;
+            color: white;
+        }
+        
+        /* Settings */
+        .settings-note {
+            background: #fff3e0;
+            border: 1px solid #ffcc80;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #e65100;
+        }
+        
+        .settings-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .rate-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .rate-flag {
+            font-size: 28px;
+        }
+        
+        .rate-info {
+            flex: 1;
+        }
+        
+        .rate-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .rate-code {
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .rate-input {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .rate-input:focus {
+            border-color: #1e88e5;
+            outline: none;
+        }
+        
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.4);
+        }
+        
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #e0e0e0;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .last-update {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px 20px;
+        }
+        
+        .nav-item span:first-child {
+            font-size: 24px;
+        }
+        
+        .nav-item span:last-child {
+            font-size: 11px;
+        }
+        
+        .nav-item.active {
+            color: #1e88e5;
+        }
+        
+        .nav-item:not(.active) {
+            color: #999;
+        }
+        
+        .spacer {
+            height: 80px;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 1000;
+            animation: fadeInOut 2s ease;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* DZD Highlight */
+        .dzd-highlight {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .dzd-highlight .flag {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+        
+        .dzd-highlight .title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .dzd-rate-input {
+            width: 120px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .dzd-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* PWA additions */
+        .conn-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        .conn-badge.offline { background: #f9a825; }
+        .install-btn {
+            margin-top: 12px;
+            background: #fff;
+            color: #1565c0;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .ios-hint {
+            background: #fff3e0;
+            border: 1px solid #ffcc80;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 12px 15px 0 15px;
+            font-size: 13px;
+            color: #e65100;
+        }
+        .copy-btn {
+            margin-top: 12px;
+            background: rgba(255,255,255,0.95);
+            color: #1565c0;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .refresh-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: #1565c0;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            min-height: 48px;
+        }
+        .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+        .rates-status { font-size: 13px; color: #666; margin: 10px 0 0 0; min-height: 1.2em; }
+        .rates-status.err { color: #b3261e; }
+        .rates-status.ok { color: #2e7d32; }
+        .history-list { list-style: none; margin: 0; padding: 0; }
+        .history-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 4px;
+            border-bottom: 1px solid #eee;
+        }
+        .history-list li:last-child { border-bottom: none; }
+        .history-list .h-date { font-size: 13.5px; font-weight: 600; }
+        .history-list .h-date small { display: block; color: #888; font-weight: 400; font-size: 12px; }
+        .history-list .h-rate { font-weight: 800; font-size: 15px; white-space: nowrap; }
+        .diff { font-size: 12px; font-weight: 700; display: block; }
+        .diff.up { color: #2e7d32; }
+        .diff.down { color: #b3261e; }
+        .diff.flat { color: #888; }
+        .history-empty { color: #888; font-size: 13.5px; text-align: center; padding: 8px 0; }
+        .history-clear {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 13px;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 8px 4px;
+        }
+        .eur-quick-grid .quick-btn { background: #e8f5e9; color: #2e7d32; }
+        .eur-quick-grid .quick-btn:active { background: #2e7d32; color: white; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🇩🇿 تحويل العملات</h1>
+            <div class="header-date" id="currentDate"></div>
+            <div><span class="conn-badge" id="connBadge">جارٍ الاتصال…</span></div>
+            <button class="install-btn" id="installBtn" type="button" hidden>📲 تثبيت التطبيق</button>
+        </div>
+        <div class="ios-hint" id="iosHint" hidden>للتثبيت على آيفون: اضغط زر <b>مشاركة</b> ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('converter')" id="tab-converter">
+                💰 التحويل
+            </button>
+            <button class="tab-btn" onclick="showTab('settings')" id="tab-settings">
+                ⚙️ الإعدادات
+            </button>
+        </div>
+
+        <!-- Converter Tab -->
+        <div class="tab-content active" id="converter-tab">
+            <!-- From Currency -->
+            <div class="currency-box">
+                <label>من العملة</label>
+                <div class="currency-row">
+                    <select class="currency-select" id="fromCurrency" onchange="convert()"></select>
+                    <input type="number" class="currency-input" id="fromAmount" placeholder="0" oninput="convert()">
+                </div>
+            </div>
+
+            <!-- Swap Button -->
+            <div class="swap-container">
+                <button class="swap-btn" onclick="swapCurrencies()">⇅</button>
+            </div>
+
+            <!-- To Currency -->
+            <div class="currency-box to">
+                <label>إلى العملة</label>
+                <div class="currency-row">
+                    <select class="currency-select" id="toCurrency" onchange="convert()"></select>
+                    <div class="result-display" id="toAmount">0</div>
+                </div>
+            </div>
+
+            <!-- Result Card -->
+            <div class="result-card" id="resultCard">
+                <div class="result-main" id="resultText"></div>
+                <div class="result-rate" id="rateText"></div>
+                <button class="copy-btn" type="button" onclick="copyResult()">📋 نسخ النتيجة</button>
+            </div>
+
+            <!-- Quick Amounts -->
+            <div class="quick-amounts">
+                <p>💵 مبالغ سريعة</p>
+                <div class="quick-grid">
+                    <button class="quick-btn" onclick="setQuickAmount(10)">10</button>
+                    <button class="quick-btn" onclick="setQuickAmount(50)">50</button>
+                    <button class="quick-btn" onclick="setQuickAmount(100)">100</button>
+                    <button class="quick-btn" onclick="setQuickAmount(500)">500</button>
+                    <button class="quick-btn" onclick="setQuickAmount(1000)">1000</button>
+                    <button class="quick-btn" onclick="setQuickAmount(2000)">2000</button>
+                    <button class="quick-btn" onclick="setQuickAmount(5000)">5000</button>
+                    <button class="quick-btn" onclick="setQuickAmount(10000)">10000</button>
+                </div>
+            </div>
+
+            <!-- Quick EUR amounts -->
+            <div class="quick-amounts">
+                <p>💶 مبالغ سريعة بالأورو (€)</p>
+                <div class="quick-grid eur-quick-grid">
+                    <button class="quick-btn" onclick="setQuickEUR(10)">10€</button>
+                    <button class="quick-btn" onclick="setQuickEUR(50)">50€</button>
+                    <button class="quick-btn" onclick="setQuickEUR(100)">100€</button>
+                    <button class="quick-btn" onclick="setQuickEUR(200)">200€</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings-tab">
+            <div class="settings-note">
+                ⚠️ قم بتحديث أسعار الصرف يومياً حسب السوق السوداء
+            </div>
+
+            <!-- DZD Special -->
+            <div class="dzd-highlight">
+                <div class="flag">🇩🇿</div>
+                <div class="title">الدينار الجزائري (DZD)</div>
+                <div class="dzd-label">سعر 1 يورو بالدينار:</div>
+                <input type="number" class="dzd-rate-input" id="dzd-euro-rate" value="272">
+            </div>
+
+            <button class="refresh-btn" id="refreshRatesBtn" type="button" onclick="refreshRatesFromFile(true)">⟳ تحديث سعر السكوار من rates.json</button>
+            <p class="rates-status" id="ratesStatus" role="status"></p>
+            <p class="rates-status">أسعار السكوار من <a href="https://www.exchangedz.com/ar/" target="_blank" rel="noopener">ExchangeDZ</a> — تُحدَّث تلقائياً عبر API الرسمي (scripts/update-rates.mjs)، وسعر اليورو المعتمد هو سعر البيع.</p>
+
+            <div class="settings-title" style="margin-top:20px">📅 سجل تغيّرات سعر اليورو اليومية (DZD)</div>
+            <ul class="history-list" id="historyList"></ul>
+            <p class="history-empty" id="historyEmpty" hidden>لا يوجد سجل بعد — سيظهر هنا سعر كل يوم وتغيّره عن اليوم الذي قبله.</p>
+            <button class="history-clear" type="button" onclick="clearHistory()">مسح السجل</button>
+
+            <div class="settings-title">📊 أسعار العملات (مقابل اليورو)</div>
+            
+            <div id="ratesContainer"></div>
+
+            <button class="save-btn" onclick="saveRates()">✅ حفظ الأسعار</button>
+            <button class="reset-btn" onclick="resetRates()">🔄 استعادة الافتراضي</button>
+            
+            <div class="last-update">
+                آخر تحديث: <span id="lastUpdate">-</span>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showTab('converter')" id="nav-converter">
+                <span>💱</span>
+                <span>تحويل</span>
+            </button>
+            <button class="nav-item" onclick="showTab('settings')" id="nav-settings">
+                <span>⚙️</span>
+                <span>إعدادات</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // العملات الافتراضية - السعر مقابل اليورو
+        const defaultCurrencies = {
+            EUR: { name: 'يورو', symbol: '€', rateToEUR: 1, flag: '🇪🇺' },
+            DZD: { name: 'دينار جزائري', symbol: 'د.ج', rateToEUR: 272, flag: '🇩🇿' },
+            USD: { name: 'دولار أمريكي', symbol: '$', rateToEUR: 0.92, flag: '🇺🇸' },
+            GBP: { name: 'جنيه استرليني', symbol: '£', rateToEUR: 0.86, flag: '🇬🇧' },
+            SAR: { name: 'ريال سعودي', symbol: 'ر.س', rateToEUR: 4.10, flag: '🇸🇦' },
+            AED: { name: 'درهم إماراتي', symbol: 'د.إ', rateToEUR: 4.02, flag: '🇦🇪' },
+            MAD: { name: 'درهم مغربي', symbol: 'د.م', rateToEUR: 10.85, flag: '🇲🇦' },
+            TND: { name: 'دينار تونسي', symbol: 'د.ت', rateToEUR: 3.40, flag: '🇹🇳' },
+            EGP: { name: 'جنيه مصري', symbol: 'ج.م', rateToEUR: 53.5, flag: '🇪🇬' },
+            TRY: { name: 'ليرة تركية', symbol: '₺', rateToEUR: 35.0, flag: '🇹🇷' },
+            CAD: { name: 'دولار كندي', symbol: 'C$', rateToEUR: 1.50, flag: '🇨🇦' },
+            CHF: { name: 'فرنك سويسري', symbol: 'CHF', rateToEUR: 0.97, flag: '🇨🇭' }
+        };
+
+        const LS_RATE = 'eurodz.rate', LS_MANUAL_AT = 'eurodz.manualAt', LS_HISTORY = 'eurodz.history';
+        const hadStoredCurrencies = !!localStorage.getItem('currencies_dz');
+        let currencies = JSON.parse(localStorage.getItem('currencies_dz')) || JSON.parse(JSON.stringify(defaultCurrencies));
+        // ترحيل أول مرة بعد التحديث: أسعار محفوظة من الإصدار السابق (بدون طابع زمني)
+        // نعتبرها يدوية بتاريخ الآن حتى لا يطغى عليها ملف rates.json الأقدم منها
+        if (hadStoredCurrencies && !localStorage.getItem(LS_MANUAL_AT)) {
+            localStorage.setItem(LS_MANUAL_AT, new Date().toISOString());
+        }
+        if (!localStorage.getItem(LS_RATE) && currencies.DZD) {
+            localStorage.setItem(LS_RATE, String(currencies.DZD.rateToEUR));
+        }
+        let deferredInstallPrompt = null;
+        /* ===== سجل تغيّرات سعر اليورو اليومية (localStorage) ===== */
+        function todayKey() {
+            const d = new Date();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + m + '-' + day;
+        }
+        function loadHistory() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+                if (!Array.isArray(parsed)) return [];
+                return parsed.filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && isFinite(Number(e.rate)) && Number(e.rate) > 0);
+            } catch (e) { return []; }
+        }
+        function recordTodayDZD(rate) {
+            rate = Number(rate);
+            if (!isFinite(rate) || rate <= 0) return;
+            const key = todayKey();
+            const history = loadHistory();
+            const rounded = Math.round(rate * 100) / 100;
+            const found = history.find(e => e.date === key);
+            if (found) { found.rate = rounded; found.updatedAt = new Date().toISOString(); }
+            else history.push({ date: key, rate: rounded, updatedAt: new Date().toISOString() });
+            history.sort((a, b) => a.date < b.date ? -1 : 1);
+            localStorage.setItem(LS_HISTORY, JSON.stringify(history.slice(-180)));
+            renderHistory();
+        }
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const empty = document.getElementById('historyEmpty');
+            if (!list) return;
+            const history = loadHistory().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 14);
+            list.innerHTML = '';
+            if (empty) empty.hidden = history.length > 0;
+            const today = todayKey();
+            history.forEach((entry, i) => {
+                const d = new Date(entry.date + 'T00:00:00');
+                const dateText = isNaN(d.getTime()) ? entry.date :
+                    d.toLocaleDateString('ar-DZ-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                let diffHtml;
+                const prev = history[i + 1]; // العنصر التالي تنازلياً = اليوم السابق
+                if (!prev) diffHtml = '<span class="diff flat">— أول سعر مسجّل</span>';
+                else {
+                    const diff = Math.round((entry.rate - prev.rate) * 100) / 100;
+                    if (diff > 0) diffHtml = '<span class="diff up">▲ +' + diff.toFixed(2) + '</span>';
+                    else if (diff < 0) diffHtml = '<span class="diff down">▼ ' + diff.toFixed(2) + '</span>';
+                    else diffHtml = '<span class="diff flat">— ثابت</span>';
+                }
+                const li = document.createElement('li');
+                li.innerHTML = '<div class="h-date">' + dateText + (entry.date === today ? ' (اليوم)' : '') + '</div>' +
+                    '<div style="text-align:left"><span class="h-rate">' + Number(entry.rate).toFixed(2) + ' دج</span>' + diffHtml + '</div>';
+                list.appendChild(li);
+            });
+        }
+        function clearHistory() {
+            if (confirm('مسح سجل الأسعار اليومية المحفوظ على هذا الجهاز؟')) {
+                localStorage.removeItem(LS_HISTORY);
+                renderHistory();
+                showToast('🗑️ تم مسح السجل');
+            }
+        }
+        /* ===== سعر السكوار من rates.json مع احتياطي localStorage ===== */
+        function setRatesStatus(msg, kind) {
+            const el = document.getElementById('ratesStatus');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.className = 'rates-status' + (kind ? ' ' + kind : '');
+        }
+        function applyRemoteRates(data, force) {
+            const remoteAt = Date.parse((data && data.updatedAt) || '');
+            if (!force) {
+                const manualAt = Date.parse(localStorage.getItem(LS_MANUAL_AT) || '');
+                if (!isNaN(manualAt) && !isNaN(remoteAt) && manualAt > remoteAt) {
+                    setRatesStatus('سعر يدوي أحدث من الملف (آخر تحديث للملف: ' + new Date(remoteAt).toLocaleString('ar-DZ-u-nu-latn') + ') — يُستخدم السعر اليدوي المحفوظ.', 'ok');
+                    return false;
+                }
+            }
+            let changed = false;
+            const perEUR = (data && data.perEUR && typeof data.perEUR === 'object') ? data.perEUR : null;
+            if (perEUR) {
+                for (const code of Object.keys(perEUR)) {
+                    const v = Number(perEUR[code]);
+                    if (currencies[code] && isFinite(v) && v > 0) { currencies[code].rateToEUR = v; changed = true; }
+                }
+            }
+            const dzd = data && data.rateDZD != null ? Number(data.rateDZD) : (perEUR && perEUR.DZD != null ? Number(perEUR.DZD) : NaN);
+            if (isFinite(dzd) && dzd > 0) { currencies.DZD.rateToEUR = dzd; changed = true; }
+            if (!changed) { setRatesStatus('ملف rates.json لا يحتوي على أسعار صالحة.', 'err'); return false; }
+
+            const fromSel = document.getElementById('fromCurrency');
+            const toSel = document.getElementById('toCurrency');
+            const fromVal = fromSel ? fromSel.value : 'EUR';
+            const toVal = toSel ? toSel.value : 'DZD';
+            localStorage.setItem('currencies_dz', JSON.stringify(currencies));
+            localStorage.removeItem(LS_MANUAL_AT); // السعر اليدوي السابق طغى عليه الملف الأحدث
+            localStorage.setItem(LS_RATE, String(currencies.DZD.rateToEUR));
+            populateRatesSettings();
+            populateCurrencySelects();
+            if (fromSel) fromSel.value = fromVal;
+            if (toSel) toSel.value = toVal;
+            recordTodayDZD(currencies.DZD.rateToEUR);
+            convert();
+            const when = isNaN(remoteAt) ? '' : ' (آخر تحديث للملف: ' + new Date(remoteAt).toLocaleString('ar-DZ-u-nu-latn') + ')';
+            setRatesStatus('تم التحديث من rates.json — سعر 1 يورو = ' + currencies.DZD.rateToEUR + ' دج' + when + (data.source ? ' • المصدر: ' + data.source : ''), 'ok');
+            return true;
+        }
+        async function refreshRatesFromFile(force) {
+            const btn = document.getElementById('refreshRatesBtn');
+            if (btn) btn.disabled = true;
+            setRatesStatus('جارٍ جلب أحدث سعر…');
+            try {
+                const res = await fetch('rates.json?_=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (applyRemoteRates(data, force === true) && force === true) showToast('✅ تم تحديث سعر السكوار');
+            } catch (e) {
+                // احتياطي: آخر سعر محفوظ على الجهاز (currencies_dz / eurodz.rate)
+                const cached = Number(localStorage.getItem(LS_RATE));
+                if (isFinite(cached) && cached > 0) currencies.DZD.rateToEUR = cached;
+                const dzdInput = document.getElementById('dzd-euro-rate');
+                if (dzdInput) dzdInput.value = currencies.DZD.rateToEUR;
+                convert();
+                setRatesStatus('تعذّر جلب rates.json (لا إنترنت؟) — يُستخدم آخر سعر محفوظ على الجهاز: ' + currencies.DZD.rateToEUR + ' دج لليورو.', 'err');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        function updateConnectionBadge() {
+            const badge = document.getElementById('connBadge');
+            if (!badge) return;
+            badge.textContent = navigator.onLine ? '🟢 متصل بالإنترنت' : '🟠 غير متصل — وضع Offline';
+            badge.classList.toggle('offline', !navigator.onLine);
+        }
+        window.addEventListener('online', () => { updateConnectionBadge(); refreshRatesFromFile(false); });
+        window.addEventListener('offline', () => {
+            updateConnectionBadge();
+            setRatesStatus('انقطع الاتصال — يُستخدم آخر سعر محفوظ على الجهاز.', 'err');
+        });
+        /* ===== التثبيت على الهاتف (PWA) + Service Worker ===== */
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('installBtn');
+            if (btn) btn.hidden = false;
+        });
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const btn = document.getElementById('installBtn');
+            if (btn) btn.hidden = true;
+            showToast('📲 تم تثبيت التطبيق على هاتفك');
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('installBtn');
+            const iosHint = document.getElementById('iosHint');
+            const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const ios = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+            if (btn && ios && !standalone) btn.hidden = false;
+            if (btn) btn.addEventListener('click', async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    btn.hidden = true;
+                } else if (iosHint) {
+                    iosHint.hidden = !iosHint.hidden;
+                }
+            });
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(() => { /* يحتاج HTTPS أو localhost */ });
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDate();
+            populateCurrencySelects();
+            populateRatesSettings();
+            loadLastUpdate();
+            renderHistory();
+            updateConnectionBadge();
+            refreshRatesFromFile(false);
+
+            // Set default selection
+            document.getElementById('fromCurrency').value = 'EUR';
+            document.getElementById('toCurrency').value = 'DZD';
+        });
+
+        function updateDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ar-DZ', options);
+        }
+
+        function populateCurrencySelects() {
+            const fromSelect = document.getElementById('fromCurrency');
+            const toSelect = document.getElementById('toCurrency');
+            
+            fromSelect.innerHTML = '';
+            toSelect.innerHTML = '';
+
+            for (const [code, data] of Object.entries(currencies)) {
+                const option1 = document.createElement('option');
+                option1.value = code;
+                option1.textContent = `${data.flag} ${code} - ${data.name}`;
+                
+                const option2 = document.createElement('option');
+                option2.value = code;
+                option2.textContent = `${data.flag} ${code} - ${data.name}`;
+                
+                fromSelect.appendChild(option1);
+                toSelect.appendChild(option2);
+            }
+
+            fromSelect.value = 'EUR';
+            toSelect.value = 'DZD';
+        }
+
+        function populateRatesSettings() {
+            const container = document.getElementById('ratesContainer');
+            container.innerHTML = '';
+
+            // Set DZD special input
+            document.getElementById('dzd-euro-rate').value = currencies.DZD.rateToEUR;
+
+            for (const [code, data] of Object.entries(currencies)) {
+                if (code === 'EUR' || code === 'DZD') continue;
+                
+                const div = document.createElement('div');
+                div.className = 'rate-item';
+                div.innerHTML = `
+                    <span class="rate-flag">${data.flag}</span>
+                    <div class="rate-info">
+                        <div class="rate-name">${data.name}</div>
+                        <div class="rate-code">${code}</div>
+                    </div>
+                    <input type="number" step="0.01" class="rate-input" id="rate-${code}" value="${data.rateToEUR}">
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function convert() {
+            const fromCode = document.getElementById('fromCurrency').value;
+            const toCode = document.getElementById('toCurrency').value;
+            const amount = parseFloat(document.getElementById('fromAmount').value) || 0;
+
+            const fromRate = currencies[fromCode].rateToEUR;
+            const toRate = currencies[toCode].rateToEUR;
+
+            // Convert: from -> EUR -> to
+            const eurAmount = amount / fromRate;
+            const result = eurAmount * toRate;
+
+            // Format result
+            let displayResult;
+            if (result >= 1000000) {
+                displayResult = (result / 1000000).toFixed(2) + 'M';
+            } else if (result >= 10000) {
+                displayResult = Math.round(result).toLocaleString('ar-DZ');
+            } else if (result >= 100) {
+                displayResult = result.toFixed(1);
+            } else {
+                displayResult = result.toFixed(2);
+            }
+
+            document.getElementById('toAmount').textContent = displayResult;
+
+            if (amount > 0) {
+                document.getElementById('resultCard').classList.add('show');
+                document.getElementById('resultText').textContent = 
+                    `${amount.toLocaleString('ar-DZ')} ${currencies[fromCode].symbol} = ${result.toLocaleString('ar-DZ', {maximumFractionDigits: 2})} ${currencies[toCode].symbol}`;
+                
+                const exchangeRate = toRate / fromRate;
+                document.getElementById('rateText').textContent = 
+                    `1 ${fromCode} = ${exchangeRate.toFixed(4)} ${toCode}`;
+            } else {
+                document.getElementById('resultCard').classList.remove('show');
+            }
+        }
+
+        function swapCurrencies() {
+            const fromSelect = document.getElementById('fromCurrency');
+            const toSelect = document.getElementById('toCurrency');
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            convert();
+        }
+
+        function setQuickAmount(amount) {
+            document.getElementById('fromAmount').value = amount;
+            convert();
+        }
+
+        function setQuickEUR(amount) {
+            document.getElementById('fromCurrency').value = 'EUR';
+            document.getElementById('fromAmount').value = amount;
+            convert();
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        function copyResult() {
+            const fromCode = document.getElementById('fromCurrency').value;
+            const toCode = document.getElementById('toCurrency').value;
+            const amount = parseFloat(document.getElementById('fromAmount').value);
+            if (!isFinite(amount) || amount <= 0) { showToast('⚠️ أدخل مبلغاً أولاً'); return; }
+            const result = (amount / currencies[fromCode].rateToEUR) * currencies[toCode].rateToEUR;
+            const text = amount.toLocaleString('ar-DZ-u-nu-latn', { maximumFractionDigits: 2 }) + ' ' + currencies[fromCode].symbol +
+                ' = ' + result.toLocaleString('ar-DZ-u-nu-latn', { maximumFractionDigits: 2 }) + ' ' + currencies[toCode].symbol +
+                ' (1 ' + fromCode + ' = ' + (currencies[toCode].rateToEUR / currencies[fromCode].rateToEUR).toFixed(4) + ' ' + toCode + ')';
+            const done = (ok) => showToast(ok ? '📋 تم نسخ النتيجة بنجاح' : '⚠️ تعذّر النسخ');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => done(true), () => done(copyTextFallback(text)));
+            } else done(copyTextFallback(text));
+        }
+
+        function showTab(tab) {
+            // Update tab content
+            document.getElementById('converter-tab').classList.toggle('active', tab === 'converter');
+            document.getElementById('settings-tab').classList.toggle('active', tab === 'settings');
+            
+            // Update tab buttons
+            document.getElementById('tab-converter').classList.toggle('active', tab === 'converter');
+            document.getElementById('tab-settings').classList.toggle('active', tab === 'settings');
+            
+            // Update bottom nav
+            document.getElementById('nav-converter').classList.toggle('active', tab === 'converter');
+            document.getElementById('nav-settings').classList.toggle('active', tab === 'settings');
+        }
+
+        function saveRates() {
+            // Save DZD rate
+            const dzdRate = parseFloat(document.getElementById('dzd-euro-rate').value);
+            if (dzdRate > 0) {
+                currencies.DZD.rateToEUR = dzdRate;
+            }
+
+            // Save other rates
+            for (const code of Object.keys(currencies)) {
+                if (code === 'EUR' || code === 'DZD') continue;
+                const input = document.getElementById(`rate-${code}`);
+                if (input) {
+                    const rate = parseFloat(input.value);
+                    if (rate > 0) {
+                        currencies[code].rateToEUR = rate;
+                    }
+                }
+            }
+
+            localStorage.setItem('currencies_dz', JSON.stringify(currencies));
+            
+            const now = new Date().toLocaleString('ar-DZ');
+            localStorage.setItem('lastUpdate_dz', now);
+            document.getElementById('lastUpdate').textContent = now;
+
+            // مزامنة السعر اليدوي: احتياطي Offline + خانة اليوم في السجل
+            localStorage.setItem(LS_MANUAL_AT, new Date().toISOString());
+            localStorage.setItem(LS_RATE, String(currencies.DZD.rateToEUR));
+            recordTodayDZD(currencies.DZD.rateToEUR);
+            setRatesStatus('تم حفظ السعر اليدوي على هذا الجهاز (1 يورو = ' + currencies.DZD.rateToEUR + ' دج) وسيُستخدم عند عدم الاتصال.', 'ok');
+
+            showToast('✅ تم حفظ الأسعار بنجاح');
+            convert();
+        }
+
+        function resetRates() {
+            if (confirm('هل تريد استعادة الأسعار الافتراضية؟')) {
+                currencies = JSON.parse(JSON.stringify(defaultCurrencies));
+                localStorage.setItem('currencies_dz', JSON.stringify(currencies));
+                localStorage.setItem(LS_MANUAL_AT, new Date().toISOString());
+                localStorage.setItem(LS_RATE, String(currencies.DZD.rateToEUR));
+                recordTodayDZD(currencies.DZD.rateToEUR);
+                populateRatesSettings();
+                populateCurrencySelects();
+                document.getElementById('fromCurrency').value = 'EUR';
+                document.getElementById('toCurrency').value = 'DZD';
+                convert();
+                showToast('🔄 تم استعادة الأسعار الافتراضية');
+            }
+        }
+
+        function loadLastUpdate() {
+            const lastUpdate = localStorage.getItem('lastUpdate_dz');
+            if (lastUpdate) {
+                document.getElementById('lastUpdate').textContent = lastUpdate;
+            }
+        }
+
+        function showToast(message) {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+    </script>
+</body>
+</html>

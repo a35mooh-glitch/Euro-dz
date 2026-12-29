@@ -1,0 +1,65 @@
+{
+  "currency": "EUR",
+  "rateDZD": 277.33,
+  "updatedAt": "2026-12-29T02:11:09+01:00",
+  "source": "ExchangeDZ · السكوار (exchangedz.com/ar)",
+  "perEUR": {
+    "EUR": 1,
+    "DZD": 277.33,
+    "USD": 1.09185,
+    "GBP": 0.873013,
+    "SAR": 3.972071,
+    "AED": 3.889621,
+    "MAD": 10.901336,
+    "TND": 3.279295,
+    "EGP": 53.5,
+    "TRY": 54.700197,
+    "CAD": 1.558034,
+    "CHF": 0.91263
+  },
+  "sellDZD": 277.33,
+  "square": {
+    "EUR": {
+      "buy": 275.33,
+      "sell": 277.33
+    },
+    "USD": {
+      "buy": 251.67,
+      "sell": 254
+    },
+    "GBP": {
+      "buy": 315,
+      "sell": 317.67
+    },
+    "CAD": {
+      "buy": 175.83,
+      "sell": 178
+    },
+    "AED": {
+      "buy": 69.9,
+      "sell": 71.3
+    },
+    "SAR": {
+      "buy": 68.46,
+      "sell": 69.82
+    },
+    "TRY": {
+      "buy": 4.97,
+      "sell": 5.07
+    },
+    "CHF": {
+      "buy": 297.92,
+      "sell": 303.88
+    },
+    "MAD": {
+      "buy": 24.94,
+      "sell": 25.44
+    },
+    "TND": {
+      "buy": 82.91,
+      "sell": 84.57
+    }
+  },
+  "buyDZD": 275.33,
+  "note": "Snapshot observed from the public ExchangeDZ pages on 2026-12-29 (EUR also matches the API preview: buy 275.33 / sell 277.33, updatedAt 2026-12-28). Automatic updates use the official ExchangeDZ API via scripts/update-rates.mjs once EXDZ_API_KEY is set (see README: attribution/redistribution per agreed plan). EGP perEUR kept at previous value: no parallel EGP buy/sell quote in this snapshot."
+}
